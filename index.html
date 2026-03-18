@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Game Immersif</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PAGE D'ACCUEIL -->
+<div id="home-screen" class="screen active">
+  <h1>💖 Love Adventure 💖</h1>
+  <p>Voulez-vous participer à cette aventure romantique ?</p>
+  <button id="start-btn">Jouer</button>
+</div>
+
+<!-- ÉCRAN DE JEU -->
+<div id="game-screen" class="screen">
+  <div id="viewport">
+    <div id="map">
+      <!-- Joueur -->
+      <img id="player" src="dave.png" alt="joueur">
+
+      <!-- Exemple décor -->
+      <div class="tile obstacle" style="left:120px; top:100px;"></div>
+      <div class="tile obstacle" style="left:220px; top:180px;"></div>
+      <div class="tile heart-tile" style="left:300px; top:300px;">💖</div>
+      <!-- Vous pouvez ajouter autant de décor/obstacle que vous voulez -->
+    </div>
+  </div>
+  <div id="message"></div>
+
+  <!-- Pad tactile -->
+  <div id="pad">
+    <button data-dir="up">▲</button><br>
+    <button data-dir="left">◀</button>
+    <button data-dir="right">▶</button><br>
+    <button data-dir="down">▼</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

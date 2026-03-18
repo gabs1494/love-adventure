@@ -1,0 +1,88 @@
+/* VARIABLES */
+:root {
+  --pink: #f8c8dc;
+  --violet: #cdb4db;
+  --white-soft: #fff5f7;
+  --glass: rgba(255,255,255,0.15);
+  --blur: blur(12px);
+  --shadow-soft: 0 10px 30px rgba(0,0,0,0.15);
+  --transition: all 0.3s ease-in-out;
+}
+
+/* RESET */
+* {margin:0; padding:0; box-sizing:border-box;}
+
+/* BODY */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, var(--pink), var(--violet));
+  height: 100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  position:relative;
+}
+
+/* Cœurs flottants en arrière-plan */
+body::before {
+  content: "";
+  position:absolute; inset:0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: floatingHearts 30s linear infinite;
+}
+@keyframes floatingHearts {0%{background-position:0 0;}100%{background-position:200px -200px;}}
+
+/* ÉCRANS */
+.screen { display:none; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; }
+.screen.active { display:flex; }
+
+/* TITRE ET TEXTE */
+h1 { font-family:"Playfair Display", serif; font-size:36px; color:white; margin-bottom:15px; text-shadow:0 0 15px white,0 0 30px var(--pink); text-align:center; }
+p { color:white; font-size:18px; margin:15px; text-align:center; }
+
+/* BOUTONS */
+button { font-size:22px; padding:14px 22px; border:none; border-radius:15px; background: var(--glass); backdrop-filter: var(--blur); color:white; cursor:pointer; box-shadow:var(--shadow-soft); transition: var(--transition);}
+button:hover { transform:scale(1.15) rotate(-1deg); box-shadow:0 0 25px var(--pink),0 5px 20px rgba(0,0,0,0.2);}
+button:active { transform:scale(0.9); }
+
+/* VIEWPORT (visible) */
+#viewport {
+  width: 90vw;
+  max-width: 500px;
+  height: 90vw;
+  max-height: 500px;
+  overflow:hidden;
+  position: relative;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+}
+
+/* MAP (plus grande que le viewport) */
+#map {
+  position:absolute;
+  width: 1000px;
+  height: 1000px;
+}
+
+/* JOUEUR */
+#player { width:50px; position:absolute; left:50px; top:50px; transition:0.08s linear; filter:drop-shadow(0 0 10px white); }
+
+/* OBSTACLES */
+.tile.obstacle { width:50px; height:50px; background: linear-gradient(145deg, var(--violet), var(--pink)); border-radius:10px; position:absolute; box-shadow:0 0 15px rgba(0,0,0,0.2); }
+.tile.heart-tile { position:absolute; font-size:36px; animation:pulse 1.2s infinite; filter:drop-shadow(0 0 8px var(--pink)) drop-shadow(0 0 20px var(--pink)); }
+
+/* MESSAGE */
+#message { margin-top:15px; font-size:20px; color:white; text-shadow:0 0 15px var(--pink); height:30px; text-align:center; transition:0.3s; }
+
+/* PAD */
+#pad { margin-top:25px; }
+#pad button { margin:6px; padding:16px 20px; border-radius:18px; background: var(--glass); backdrop-filter:var(--blur); color:white; box-shadow:0 0 12px rgba(255,255,255,0.25); transition:0.3s; }
+#pad button:hover { transform:scale(1.15); box-shadow:0 0 25px var(--pink),0 5px 20px rgba(0,0,0,0.25); }
+#pad button:active { transform:scale(0.9); }
+
+/* ANIMATION COEUR */
+@keyframes pulse { 0%{transform:scale(1);}50%{transform:scale(1.4);}100%{transform:scale(1);} }
